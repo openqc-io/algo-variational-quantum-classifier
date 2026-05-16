@@ -1,0 +1,72 @@
+{
+  "slug": "variational-quantum-classifier",
+  "name": "Variational Quantum Classifier (VQC)",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Train a parameterized quantum circuit to classify binary data using angle encoding and a variational ansatz optimized with COBYLA.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "ml"
+  ],
+  "techniques": [
+    "vqe"
+  ],
+  "difficulty": "advanced",
+  "computation_model": "gate",
+  "algorithm_type": "vqa",
+  "qubit_count": 4,
+  "min_qubits": 4,
+  "recommended_backends": [
+    "vortex-noiseless"
+  ],
+  "tags": [
+    "ml",
+    "vqa",
+    "classification",
+    "machine-learning"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "num_features": {
+        "type": "integer",
+        "description": "Input features (default 2)"
+      },
+      "num_layers": {
+        "type": "integer",
+        "description": "Ansatz layers (default 2)"
+      },
+      "optimizer": {
+        "type": "string",
+        "description": "Optimizer (default COBYLA)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "accuracy": {
+        "type": "number"
+      },
+      "optimal_params": {
+        "type": "array"
+      },
+      "total_iterations": {
+        "type": "number"
+      }
+    }
+  },
+  "template_path": "template.py",
+  "status": "available",
+  "metadata": {
+    "year_introduced": null,
+    "source": "ported from in-image builtin",
+    "academic_intro": "Can quantum computers learn to classify data? The Variational Quantum Classifier encodes data into quantum states and trains a circuit to separate classes \u2014 a quantum approach to machine learning.",
+    "expected_takeaway": "You will see VQC learn to classify simple 2D data points, with accuracy converging through the optimization loop."
+  }
+}
